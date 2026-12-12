@@ -306,7 +306,7 @@ function smartHint(v,ans){const a=norm(ans),x=norm(v);if(!x)return 'Em chưa đi
  if(lev(a,x)<=2)return 'Gần đúng rồi! Em kiểm tra lại chính tả nhé.';return ''}
 
 /* ---------- data ---------- */
-async function loadUnit(n){if(cache[n])return cache[n];const r=await fetch('data/unit'+n+'.json');if(!r.ok)throw 0;const U=await r.json();U.byN={};U.vocab.forEach(v=>U.byN[v.n]=v);return cache[n]=U}
+async function loadUnit(n){if(cache[n])return cache[n];let r=null;for(const u of ['data/unit'+n+'.json','unit'+n+'.json','data/u'+n+'.json','u'+n+'.json']){try{const x=await fetch(u,{cache:'no-cache'});if(x.ok){r=x;break}}catch(e){}}if(!r)throw 0;const U=await r.json();U.byN={};U.vocab.forEach(v=>U.byN[v.n]=v);return cache[n]=U}
 function setTotal(s){if(s.type==='fill')return s.items.reduce((n,i)=>n+i.a.length,0);return s.items.length}
 function secStats(U,sec){const p=prog();
  if(sec==='writing'||sec==='speaking'){const w=(sec==='writing'?p.w:p.sp)['u'+U.id]||{};return {pct:w.g?Math.round(w.g.score*10):0,done:w.g?1:0,of:1}}
